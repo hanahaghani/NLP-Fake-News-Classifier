@@ -55,11 +55,11 @@ scatter=plt.scatter(
     x_pca_train[:,0],x_pca_train[:,1],c=y_color,s=5
 )
 plt.title('pca projection')
-plt.savefig('img/pca-scatter.png')
+plt.savefig('Img/pca-scatter.png')
 plt.show()
 
 tsne=TSNE(
-    n_components=3,perplexity=30,random_state=42,init='pca',learning_rate='auto'         
+    n_components=3,perplexity=30,random_state=42,init='random',learning_rate='auto'         
 )
 x_train_tsne=tsne.fit_transform(x_train_vectorized)
 plt.figure(figsize=(10,8))
@@ -67,7 +67,7 @@ scatter=plt.scatter(
     x_train_tsne[:,0],x_train_tsne[:,1],c=y_color,s=5
 )
 plt.title('tsne projection')
-plt.savefig('img/tnse-scatter.png')
+plt.savefig('Img/tnse-scatter.png')
 plt.show()
 
 lle=LocallyLinearEmbedding(
@@ -78,7 +78,7 @@ x_test_lle=lle.transform(x_test_vectorized.toarray())
 plt.figure(figsize=(6,6))
 plt.scatter(x_train_lle[:,0],x_train_lle[:,1],c=y_color,s=15)
 plt.title('lle projection')
-plt.savefig('img/lle-scatter.png')
+plt.savefig('Img/lle-scatter.png')
 plt.show()
 
 model=LogisticRegression(random_state=42,max_iter=1000)
@@ -96,7 +96,7 @@ sns.heatmap(cm_pca ,annot=True , fmt='d',cmap='Blues',
 plt.xlabel('predicted')
 plt.ylabel('actual')
 plt.title('confusion matrix logistic model & pca')
-plt.savefig('img/confusion_matrix_pca.png')
+plt.savefig('Img/confusion_matrix_pca.png')
 plt.show()
 
 print(model.score(x_pca_train,y_train))
@@ -117,7 +117,7 @@ sns.heatmap(cm ,annot=True , fmt='d',cmap='Blues',
 plt.xlabel('predicted')
 plt.ylabel('actual')
 plt.title('confusion matrix logistic model')
-plt.savefig('img/confusion_matrix.png')
+plt.savefig('Img/confusion_matrix.png')
 plt.show()
 
 print(model.score(x_train_vectorized,y_train))
@@ -146,7 +146,7 @@ sns.heatmap(cm ,annot=True , fmt='d',cmap='Blues',
 plt.xlabel('predicted')
 plt.ylabel('actual')
 plt.title('confusion matrix linearSVC model')
-plt.savefig('img/confusion_matrix_SVC.png')
+plt.savefig('Img/confusion_matrix_SVC.png')
 plt.show()
 
 print(grid.score(x_train_vectorized,y_train))
@@ -160,6 +160,6 @@ if y_new==0:
 else:
     print("Real")
 
-joblib.dump(grid,'model/linear_svc_model.joblib')
-joblib.dump(vectorize,"model/tfidf_vektorizer.joblib")
+joblib.dump(grid,'Model/linear_svc_model.joblib')
+joblib.dump(vectorize,"Model/tfidf_vektorizer.joblib")
 print('model saved')
